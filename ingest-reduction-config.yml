@@ -69,18 +69,21 @@ common: &default_settings
 
   # Transaction Segment Limit - Maximum segments per transaction trace
   # IMPACT: HIGH - Limits detail in transaction traces
-  # Default: 2000
+  # Default: 3000
   # Recommended for reduction: 1000-3000
   # REDUCTION: Reduces transaction trace size by 50%+ in complex transactions
+  # Transaction Threshold
+  # IMPACT: MEDIUM - Limits the tracing to only occur at, or above the time set
+  # transaction_threshold: - This should always be set to what is classed as a "slow" transaction for your system, in seconds.
   transaction_tracer:
     enabled: true
-    transaction_threshold: apdex_f  # Only trace slow transactions
+    transaction_threshold: 1  # Only trace slow transactions - Change from the default of apdex_f to a static number of 1 second
     record_sql: obfuscated          # Obfuscate SQL to reduce data size
     log_sql: false                  # Don't log SQL separately
     stack_trace_threshold: 0.5
     explain_enabled: true
     explain_threshold: 0.5
-    segment_limit: 3000             # Reduced from default 2000 for some headroom
+    segment_limit: 1000            # Set to one third of the default setting of 3000
     top_n: 20                       # Only keep top 20 slowest transactions
 
   # Transaction Size Limit - Maximum size of individual transactions
@@ -227,9 +230,10 @@ common: &default_settings
 
   # Slow SQL Traces
   # IMPACT: LOW - Only captures slow queries
-  # Recommended: Keep enabled for performance insights
+  # Recommended: Keep enabled for performance insights (Set to default for now)
+  # For a more aggressive reducution, change this to false, while minimal in impact, it will incur a reduction, if the APM application has many SQL queries.
   slow_sql:
-    enabled: true
+    enabled: false
 
   # Strip Exception Messages - Remove sensitive data from exceptions
   # IMPACT: MINIMAL on ingest, but useful for security/compliance
